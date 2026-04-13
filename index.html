@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Albatross Bar & Grill — Budget & Orders</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f0f2f5;color:#1a1a2e}
+.header{background:linear-gradient(135deg,#92400e,#b7791f);color:#fff;padding:28px 40px}
+.header h1{font-size:24px;font-weight:700;margin-bottom:4px}
+.header .sub{font-size:13px;opacity:.85}
+.container{max-width:1200px;margin:0 auto;padding:24px}
+.tabs{display:flex;gap:3px;margin-bottom:0;flex-wrap:wrap}
+.tab{padding:10px 16px;background:#fef3c7;color:#92400e;border-radius:8px 8px 0 0;cursor:pointer;font-weight:600;font-size:12px;border:2px solid transparent;transition:all .2s;user-select:none;white-space:nowrap}
+.tab.active{background:#fff;border:2px solid #fde68a;border-bottom:2px solid #fff;color:#92400e}
+.tab:not(.active):hover{background:#fde68a}
+.tab.deck{background:#e8e0d4;color:#5c3d2e}.tab.deck.active{background:#fff;border-color:#d4c4a8;border-bottom-color:#fff;color:#3d2b1f}
+.panel{display:none;background:#fff;border:2px solid #fde68a;border-radius:0 8px 8px 8px;padding:28px}
+.panel.active{display:block}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:24px}
+.metric{background:#faf5ef;border:1px solid #d4c4a8;border-radius:10px;padding:14px 18px}
+.metric .lbl{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.metric .num{font-size:22px;font-weight:700;color:#3d2b1f}
+.metric .num.green{color:#16a34a}
+.metric .num.muted{color:#94a3b8}
+.budget-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+.budget-table th{text-align:left;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.4px;padding:8px 10px;border-bottom:2px solid #e2e8f0;font-weight:700}
+.budget-table td{padding:8px 10px;border-bottom:1px solid #f1f5f9}
+.budget-table .r{text-align:right}
+.budget-table .tot td{font-weight:700;border-top:2px solid #3d2b1f;border-bottom:none;background:#faf5ef}
+.budget-table .strike{text-decoration:line-through;opacity:.4}
+.supplier-hdr{font-size:15px;font-weight:700;color:#3d2b1f;margin:24px 0 8px;padding-bottom:6px;border-bottom:2px solid #e2e8f0}
+.supplier-hdr:first-of-type{margin-top:0}
+.supplier-hdr .price{float:right;color:#16a34a;font-size:14px}
+.callout{background:#fefce8;border:1px solid #fbbf24;border-radius:8px;padding:14px 18px;margin-top:16px;font-size:13px;line-height:1.6}
+.callout strong{color:#92400e}
+.callout-green{background:#f0fdf4;border-color:#86efac}.callout-green strong{color:#166534}
+.callout-red{background:#fef2f2;border-color:#fca5a5}.callout-red strong{color:#991b1b}
+.flag{display:inline-block;font-size:10px;background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-weight:600;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>Albatross Bar &amp; Grill — Budget &amp; Orders</h1>
+<p class="sub">Sandy Hook Terrace &bull; v7 — April 13, 2026 &bull; Combined: ~$33,776</p>
+</div>
+<div class="container">
+<div class="tabs">
+<div class="tab active" onclick="showTab(this,'budget')">Kitchen Budget</div>
+<div class="tab" onclick="showTab(this,'orders')">Order Plan (7 suppliers)</div>
+<div class="tab deck" onclick="showTab(this,'deck')">Deck Materials</div>
+<div class="tab" onclick="showTab(this,'combined')">Combined Summary</div>
+</div>
+
+<!-- BUDGET TAB -->
+<div class="panel active" id="panel-budget">
+<h2 style="font-size:18px;font-weight:700;color:#3d2b1f;margin-bottom:16px">Kitchen Budget — v7 Reconciliation</h2>
+<div class="metrics">
+<div class="metric"><div class="lbl">v7 Total</div><div class="num">$28,668</div></div>
+<div class="metric"><div class="lbl">vs PRO 825 ($28,833)</div><div class="num green">−$165</div></div>
+<div class="metric"><div class="lbl">LP Demand</div><div class="num">95K BTU</div></div>
+</div>
+
+<h3 style="font-size:14px;font-weight:700;color:#991b1b;margin-bottom:8px">Removed from PRO 825 Pivot (−$12,347)</h3>
+<table class="budget-table">
+<tr><th>Item</th><th>Model</th><th class="r">Was</th></tr>
+<tr><td class="strike">Napoleon PRO 825</td><td class="strike">BIPRO825RBIPSS-3</td><td class="r">$4,499</td></tr>
+<tr><td class="strike">Blackstone 36" + jacket + cover</td><td class="strike">Pro Series + 6430 + 5958</td><td class="r">$1,127</td></tr>
+<tr><td class="strike">PRO 825 cover + rotisserie basket</td><td class="strike">61826 + 64000</td><td class="r">$158</td></tr>
+<tr><td class="strike">Zero clearance liners ×2</td><td class="strike">BI-3623-ZCL</td><td class="r">$1,458</td></tr>
+<tr><td class="strike">Coyote CWD warming drawer</td><td class="strike">CWD</td><td class="r">$1,599</td></tr>
+<tr><td class="strike">Napoleon cabinets (PRO 825 + Coyote zones)</td><td class="strike">Various</td><td class="r">$3,506</td></tr>
+<tr class="tot"><td colspan="2">Total removed</td><td class="r" style="color:#991b1b">−$12,347</td></tr>
+</table>
+
+<h3 style="font-size:14px;font-weight:700;color:#16a34a;margin:20px 0 8px">Added in v7 (+$11,582)</h3>
+<table class="budget-table">
+<tr><th>Item</th><th>Model</th><th class="r">Price</th></tr>
+<tr><td>Traeger Timberline + trim kit</td><td>TBB86RLG + BAC682</td><td class="r">$3,960</td></tr>
+<tr><td>Blackstone 28" XL + jacket + cover</td><td>6332 + 6228 + 5957</td><td class="r">$2,528</td></tr>
+<tr><td>Napoleon IR sear + power supply</td><td>BIB10IRPMK + N370-1091-SER</td><td class="r">$729</td></tr>
+<tr><td>Coyote CTEP teppanyaki</td><td>CTEP</td><td class="r">$529</td></tr>
+<tr><td>BI-3024-2D under sink</td><td>BI-3024-2D</td><td class="r">$829</td></tr>
+<tr><td>Napoleon cabinets (cooking run + bar)</td><td>Various</td><td class="r">$3,007</td></tr>
+<tr class="tot"><td colspan="2">Total added</td><td class="r" style="color:#16a34a">+$11,582</td></tr>
+</table>
+<div class="callout-green callout"><strong>Key wins:</strong> BS 28" jacket confirmed — all treated lumber. Traeger self-contained base. LP demand 53% reduction. Induction bay open ($0).</div>
+</div>
+
+<!-- ORDERS TAB -->
+<div class="panel" id="panel-orders">
+<h2 style="font-size:18px;font-weight:700;color:#3d2b1f;margin-bottom:16px">Order Plan — 7 Suppliers</h2>
+<div class="metrics">
+<div class="metric"><div class="lbl">Home Depot</div><div class="num">$759</div></div>
+<div class="metric"><div class="lbl">BBQGuys</div><div class="num">$11,566</div></div>
+<div class="metric"><div class="lbl">Abt</div><div class="num">$3,549</div></div>
+<div class="metric"><div class="lbl">Kingsbottle</div><div class="num">$4,790</div></div>
+<div class="metric"><div class="lbl">Blackstone</div><div class="num">$2,528</div></div>
+<div class="metric"><div class="lbl">Traeger</div><div class="num">$3,960</div></div>
+<div class="metric"><div class="lbl">TBD</div><div class="num">$2,174</div></div>
+</div>
+<div class="supplier-hdr">1. Home Depot <span class="price">$759</span></div>
+<table class="budget-table"><tr><th>Item</th><th>Model</th><th class="r">Price</th></tr><tr><td>Ruvati 30" sink</td><td>RVH8030</td><td class="r">$599</td></tr><tr><td>KRAUS Bolden faucet</td><td>KPF-1610SFS</td><td class="r">$160</td></tr></table>
+<div class="supplier-hdr">2. BBQGuys <span class="price">~$11,566</span></div>
+<table class="budget-table"><tr><th>Item</th><th>Model</th><th class="r">Qty</th><th class="r">Price</th></tr><tr><td>Napoleon IR sear (LP)</td><td>BIB10IRPMK</td><td class="r">1</td><td class="r">$679</td></tr><tr><td>Napoleon power supply</td><td>N370-1091-SER</td><td class="r">1</td><td class="r">$50</td></tr><tr><td>Napoleon 36" double door</td><td>BI-3624-2D</td><td class="r">1</td><td class="r">$949</td></tr><tr><td>Napoleon 30" double door</td><td>BI-3024-2D</td><td class="r">4</td><td class="r">$3,316</td></tr><tr><td>Napoleon 18" single drawer 8"H</td><td>BI-1808-1DR</td><td class="r">1</td><td class="r">$669</td></tr><tr><td>Napoleon 18" double drawer 16"H</td><td>BI-1816-2DR</td><td class="r">1</td><td class="r">$839</td></tr><tr><td>Napoleon 18" trash pull-out</td><td>BI-1824-1W</td><td class="r">1</td><td class="r">$949</td></tr><tr><td>Napoleon 18" single door</td><td>BI-1824-1D</td><td class="r">1</td><td class="r">$549</td></tr><tr><td>Coyote 24" power burner (LP)</td><td>C3PBLP</td><td class="r">1</td><td class="r">$1,799</td></tr><tr><td>Coyote insulated jacket</td><td>CJAKTC1PB</td><td class="r">1</td><td class="r">$449</td></tr><tr><td>Coyote CTEP teppanyaki</td><td>CTEP</td><td class="r">1</td><td class="r">$529</td></tr><tr><td>Island vents 3×12 SS</td><td>2512349</td><td class="r">4</td><td class="r">$120</td></tr></table>
+<div class="callout" style="margin-top:8px"><strong>BI-3024-2D ×4:</strong> 3 bar peninsula + 1 under sink. <strong>BI-1808-1DR ×1:</strong> under Napoleon IR only.</div>
+<div class="supplier-hdr">3. Abt <span class="price">$3,549</span></div>
+<table class="budget-table"><tr><td>Scotsman 15" ice maker</td><td>SCCG50MB1SS</td><td class="r">$3,549</td></tr></table>
+<div class="supplier-hdr">4. Kingsbottle Direct <span class="price">$4,790</span></div>
+<table class="budget-table"><tr><td>36" beverage cooler</td><td>KBU56ASD</td><td class="r">$2,795</td></tr><tr><td>24" beverage cooler</td><td>KBU55ASD</td><td class="r">$1,995</td></tr></table>
+<div class="supplier-hdr">5. Blackstone <span class="price">$2,528</span></div>
+<table class="budget-table"><tr><td>28" XL griddle w/ hood (LP)</td><td>6332</td><td class="r">$1,899</td></tr><tr><td>28" insulating jacket</td><td>6228</td><td class="r">$499</td></tr><tr><td>28" drop-in cover</td><td>5957</td><td class="r">$130</td></tr></table>
+<div class="supplier-hdr">6. Traeger <span class="price">$3,960</span></div>
+<table class="budget-table"><tr><td>Timberline pellet grill</td><td>TBB86RLG</td><td class="r">$3,800</td></tr><tr><td>Trim kit</td><td>BAC682</td><td class="r">$160</td></tr></table>
+<div class="supplier-hdr">7. TBD <span class="price">~$2,174</span></div>
+<table class="budget-table"><tr><td>SunBrite Veranda 3 55" TV</td><td></td><td class="r">~$1,699</td></tr><tr><td>LED strips + dimmer (~53 ft)</td><td></td><td class="r">~$225</td></tr><tr><td>Hose bib plumbing</td><td></td><td class="r">~$250</td></tr></table>
+<table class="budget-table" style="margin-top:20px"><tr class="tot"><td>KITCHEN GRAND TOTAL</td><td class="r" style="font-size:16px">~$28,668</td></tr></table>
+</div>
+
+<!-- DECK TAB -->
+<div class="panel" id="panel-deck">
+<h2 style="font-size:18px;font-weight:700;color:#3d2b1f;margin-bottom:16px">Deck Materials — Actual Orders</h2>
+<div class="metrics">
+<div class="metric"><div class="lbl">Total Spent</div><div class="num">$5,108</div></div>
+<div class="metric"><div class="lbl">HD Discounts</div><div class="num green">−$902</div></div>
+<div class="metric"><div class="lbl">Boards</div><div class="num">151</div></div>
+<div class="metric"><div class="lbl">vs Estimate</div><div class="num green">~$700 under</div></div>
+</div>
+<div class="supplier-hdr">Order 1: WN54641427 — April 11 <span class="price">$3,269.87</span></div>
+<table class="budget-table"><tr><th>Item</th><th class="r">Qty</th><th class="r">Price</th></tr><tr><td>Trex 1×6×16' Rocky Harbor Grooved</td><td class="r">76</td><td class="r">$2,685.84</td></tr><tr><td>Hideaway Fasteners Combo (50 sq ft)</td><td class="r">5</td><td class="r">$219.90</td></tr><tr><td>Hideaway Install Tool</td><td class="r">1</td><td class="r">$15.14</td></tr><tr><td colspan="2">Discount / Delivery / Tax</td><td class="r">−$474.24 / $79 / $269.99</td></tr><tr class="tot"><td colspan="2">Order Total</td><td class="r">$3,269.87</td></tr></table>
+<div class="supplier-hdr">Order 2: WN54779681 — April 12 <span class="price">$2,858.25</span></div>
+<table class="budget-table"><tr><th>Item</th><th class="r">Qty</th><th class="r">Price</th></tr><tr><td>Trex 1×6×12' Rocky Harbor Grooved</td><td class="r">25</td><td class="r">$658.25</td></tr><tr><td>Trex 1×6×16' Rocky Harbor Grooved</td><td class="r">50</td><td class="r">$1,767.00</td></tr><tr><td style="opacity:.5">Orbit Sprinkler Controller (garden)</td><td class="r" style="opacity:.5">1</td><td class="r" style="opacity:.5">$118.00</td></tr><tr><td colspan="2">Discount / Delivery / Tax</td><td class="r">−$428.25 / $79 / $236</td></tr><tr class="tot"><td colspan="2">Order Total</td><td class="r">$2,858.25</td></tr></table>
+<h3 style="font-size:14px;font-weight:700;color:#3d2b1f;margin:20px 0 8px">Still Needed</h3>
+<table class="budget-table"><tr><th>Item</th><th class="r">Est.</th><th>When</th></tr><tr><td>Hideaway Fastener Packs × 5-6</td><td class="r">~$220-264</td><td><span class="flag">Order by May 1</span></td></tr><tr><td>Wood fascia (perimeter TBD)</td><td class="r">TBD</td><td><span class="flag">Tristan measure</span></td></tr><tr><td>Stair risers / nosing</td><td class="r">TBD</td><td><span class="flag">Confirm 5 treads</span></td></tr></table>
+</div>
+
+<!-- COMBINED TAB -->
+<div class="panel" id="panel-combined">
+<h2 style="font-size:18px;font-weight:700;color:#3d2b1f;margin-bottom:16px">Combined Project Budget</h2>
+<div class="metrics">
+<div class="metric"><div class="lbl">Kitchen (Albatross)</div><div class="num">~$28,668</div></div>
+<div class="metric"><div class="lbl">Deck (Actual)</div><div class="num">$5,108</div></div>
+<div class="metric"><div class="lbl">Combined</div><div class="num">~$33,776</div></div>
+<div class="metric"><div class="lbl">vs Estimate ($34,500)</div><div class="num green">~$700 under</div></div>
+</div>
+<div class="callout"><strong>Note:</strong> Kitchen budget does NOT include: framing lumber, countertop fabrication/install (porcelain slab/Dekton — vendor TBD), stone veneer materials, Barron plumbing rough-in (~$16,931), Ryder electrical labor, or Tristan labor. These are tracked separately.</div>
+<div class="callout-green callout" style="margin-top:12px"><strong>Deck savings:</strong> HD discounts ($902) + grooved edge Hideaway fasteners (upgrade from screw-down) + 16' boards replacing 8' and 20' stock = cleaner cuts, less waste, better finished look — all for $700 under the original estimate.</div>
+</div>
+</div>
+<script>
+function showTab(el,id){
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+el.classList.add('active');
+document.getElementById('panel-'+id).classList.add('active');
+}
+</script>
+</body>
+</html>
